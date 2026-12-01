@@ -1,4 +1,4 @@
-Na Li works at the intersection of smart cities, intellectual property, and digital transformation. Her work focuses on facilitating international cooperation and knowledge sharing. She has five years of experience in communication, outreach, digital transformation, and project management.
+Na LI works on innovation, where intellectual property, digital transformation and smart cities meet. Her work focuses on international cooperation and knowledge sharing. She has five years of experience in communication, outreach, digital transformation, and project management.
 
 ## 🥇 Policy research and advocacy at the intersection of Intellectual Property, technology, and global development
 
@@ -12,6 +12,6 @@ With over three years of experience in communications and outreach at the intern
 
 ## 🥉 Continuously learning on IP - Communication - Project management
 
-Recently, Na Li has expanded her expertise in intellectual property with certificates from WIPO-Harvard Public Health and Patents, WIPO-UNIGE IP Summer School, and various WIPO distance learning courses on patents, copyright, trademarks, and related rights. She also holds certifications in PRINCE2 Project Management and INSEAD Impactful Communication for Leaders. She is skilled in data visualization (Flourish, Power BI, Tableau), digital content creation, and video editing (CapCut, Adobe Premiere Pro).
+Recently, Na LI has expanded her expertise in intellectual property with certificates from WIPO-Harvard Public Health and Patents, WIPO-UNIGE IP Summer School, and various WIPO distance learning courses on patents, copyright, trademarks, and related rights. She also holds certifications in PRINCE2 Project Management and INSEAD Impactful Communication for Leaders. She is skilled in data visualization (Flourish, Power BI, Tableau), digital content creation, and video editing (CapCut, Adobe Premiere Pro).
 
 An enthusiastic learner of emerging technologies, she continuously explores new AI tools and is currently developing her skills in AI-assisted development and vibecoding.

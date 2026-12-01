@@ -11,7 +11,7 @@ content = "An independent dashboard of patent and PCT statistics from the WIPO S
 tags = ["Patents", "PCT", "Data visualization"]
 link = "https://lina-here.github.io/patent-atlas/"
 image = "/projects/patent-atlas.png"
-photoCredit = "Credits: Lina"
+photoCredit = "Credits: Na LI"
 
 [[items]]
 title = "PCT Stories"
@@ -21,7 +21,7 @@ content = "A growing collection of practical stories explaining how the Patent C
 tags = ["PCT", "Patent", "Storytelling"]
 link = "https://www.linkedin.com/in/na-li-wkc/"
 image = "/projects/pct-stories.png"
-photoCredit = "Credits: Lina"
+photoCredit = "Credits: Na LI"
 
 [[items]]
 title = "PCT Newsletters"
@@ -75,7 +75,7 @@ content = "A structured collection of quality publications on digital transforma
 tags = ["Digital", "Resource Hub"]
 link = "https://www.itu.int/cities/dt-resource-hub/"
 image = "/projects/digital-hub.png"
-photoCredit = "Credits: ITU/Lina"
+photoCredit = "Credits: ITU/Na LI"
 
 [[items]]
 title = "Data visualization showcase"
@@ -83,4 +83,4 @@ subtitle = "User interface and data design"
 content = "Good at data visualization and user interface design.\n\n[PCT Contracting States (non-use)](https://public.flourish.studio/story/3132921/)\n\n[Patent filing Infographic](https://public.flourish.studio/visualisation/20746595/)"
 tags = ["Data visualization", "UI design"]
 image = "https://public.flourish.studio/visualisation/20746595/thumbnail"
-photoCredit = "Credits: Lina"
+photoCredit = "Credits: Na LI"

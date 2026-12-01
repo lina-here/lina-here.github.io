@@ -1,4 +1,4 @@
-Na (Lina) Li is an intellectual property and public policy professional with experience in PCT user resources, knowledge management, digital campaigns, customer relations, and digital transformation.
+Na LI is an intellectual property and public policy professional with experience in PCT user resources, knowledge management, digital campaigns, customer relations, and digital transformation.
 
 ## Professional Experience
 

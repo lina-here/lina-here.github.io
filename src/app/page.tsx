@@ -1,178 +1,136 @@
-import { getConfig } from '@/lib/config';
-import { getMarkdownContent, getBibtexContent, getTomlContent, getPageConfig } from '@/lib/content';
-import { parseBibTeX } from '@/lib/bibtexParser';
-import HomePageClient, { type HomePageLocaleData } from '@/components/home/HomePageClient';
-import { Publication } from '@/types/publication';
-import { BasePageConfig, PublicationPageConfig, TextPageConfig, CardPageConfig } from '@/types/page';
-import { getRuntimeI18nConfig } from '@/lib/i18n/config';
+import type { Metadata } from 'next';
+import type { CSSProperties } from 'react';
+import HomeSheets from '@/components/v2/HomeSheets';
+import Markdown from '@/components/v2/Markdown';
+import IdeaStream from '@/components/v2/IdeaStream';
+import { getMarkdownContent } from '@/lib/content';
+import { getFigures, getNavigation, getSite } from '@/lib/v2/data';
+import portrait from '@/lib/v2/portrait-b.json';
 
-interface SectionConfig {
-  id: string;
-  type: 'markdown' | 'publications' | 'list';
-  title?: string;
-  source?: string;
-  filter?: string;
-  limit?: number;
-  content?: string;
-  publications?: Publication[];
-  items?: NewsItem[];
-}
+export const metadata: Metadata = { alternates: { canonical: '/' } };
 
-interface NewsItem {
-  date: string;
-  content: string;
-  title?: string;
-  source?: string;
-  link?: string;
-  category?: string;
-}
-
-type PageData =
-  | { type: 'about'; id: string; sections: SectionConfig[] }
-  | { type: 'publication'; id: string; config: PublicationPageConfig; publications: Publication[] }
-  | { type: 'text'; id: string; config: TextPageConfig; content: string }
-  | { type: 'card'; id: string; config: CardPageConfig };
-
-function processSections(sections: SectionConfig[], locale?: string): SectionConfig[] {
-  return sections.map((section: SectionConfig) => {
-    switch (section.type) {
-      case 'markdown':
-        return {
-          ...section,
-          content: section.source ? getMarkdownContent(section.source, locale) : '',
-        };
-      case 'publications': {
-        const bibtex = getBibtexContent('publications.bib', locale);
-        const allPubs = parseBibTeX(bibtex, locale);
-        const filteredPubs = section.filter === 'selected'
-          ? allPubs.filter((p) => p.selected)
-          : allPubs;
-        return {
-          ...section,
-          publications: filteredPubs.slice(0, section.limit || 5),
-        };
-      }
-      case 'list': {
-        const newsData = section.source ? getTomlContent<{ news: NewsItem[] }>(section.source, locale) : null;
-        return {
-          ...section,
-          items: newsData?.news || [],
-        };
-      }
-      default:
-        return section;
-    }
-  });
-}
-
-function loadPageDataForLocale(locale: string | undefined): HomePageLocaleData {
-  const localeConfig = getConfig(locale);
-  const enableOnePageMode = localeConfig.features.enable_one_page_mode;
-
-  const aboutConfig = getPageConfig<{ profile?: { research_interests?: string[] }; sections?: SectionConfig[] }>('about', locale);
-  const researchInterests = aboutConfig?.profile?.research_interests;
-
-  let pagesToShow: PageData[] = [];
-
-  if (enableOnePageMode) {
-    pagesToShow = localeConfig.navigation
-      .filter((item) => item.type === 'page')
-      .map((item) => {
-        const rawConfig = getPageConfig(item.target, locale);
-        if (!rawConfig) return null;
-
-        const pageConfig = rawConfig as BasePageConfig;
-
-        if (pageConfig.type === 'about' || 'sections' in (rawConfig as object)) {
-          return {
-            type: 'about',
-            id: item.target,
-            sections: processSections((rawConfig as { sections: SectionConfig[] }).sections || [], locale),
-          } as PageData;
-        }
-
-        if (pageConfig.type === 'publication') {
-          const pubConfig = pageConfig as PublicationPageConfig;
-          const bibtex = getBibtexContent(pubConfig.source, locale);
-          return {
-            type: 'publication',
-            id: item.target,
-            config: pubConfig,
-            publications: parseBibTeX(bibtex, locale),
-          } as PageData;
-        }
-
-        if (pageConfig.type === 'text') {
-          const textConfig = pageConfig as TextPageConfig;
-          return {
-            type: 'text',
-            id: item.target,
-            config: textConfig,
-            content: getMarkdownContent(textConfig.source, locale),
-          } as PageData;
-        }
-
-        if (pageConfig.type === 'card') {
-          return {
-            type: 'card',
-            id: item.target,
-            config: pageConfig as CardPageConfig,
-          } as PageData;
-        }
-
-        return null;
-      })
-      .filter((item): item is PageData => item !== null);
-  } else if (aboutConfig) {
-    pagesToShow = [{
-      type: 'about',
-      id: 'about',
-      sections: processSections(aboutConfig.sections || [], locale),
-    }];
-
-    const projectsConfig = getPageConfig<CardPageConfig>('projects', locale);
-    if (projectsConfig?.type === 'card') {
-      pagesToShow.push({
-        type: 'card',
-        id: 'projects',
-        config: projectsConfig as CardPageConfig,
-      });
-    }
-
-    const galleryConfig = getPageConfig<CardPageConfig>('gallery', locale);
-    if (galleryConfig?.type === 'card') {
-      pagesToShow.push({
-        type: 'card',
-        id: 'gallery',
-        config: galleryConfig as CardPageConfig,
-      });
-    }
-  }
-
-  return {
-    author: localeConfig.author,
-    social: localeConfig.social,
-    features: localeConfig.features,
-    enableOnePageMode,
-    researchInterests,
-    pagesToShow,
-  };
-}
-
+// One-screen home (docs/v2-design.md D12): painted portrait fills the page, head opens, projects pop out one at a time.
 export default function Home() {
-  const baseConfig = getConfig();
-  const runtimeI18n = getRuntimeI18nConfig(baseConfig.i18n);
-  const targetLocales = runtimeI18n.enabled ? runtimeI18n.locales : [runtimeI18n.defaultLocale];
+  const site = getSite();
+  const figures = getFigures();
+  const bio = getMarkdownContent('bio.md').replace(/[🥇🥈🥉]\s*/gu, '');
+  const pages = getNavigation().filter((item) => item.type === 'page');
 
-  const dataByLocale: Record<string, HomePageLocaleData> = {};
+  return (
+    <div
+      className="home"
+      style={{ '--ratio': portrait.ratio, '--open-x': portrait.openX, '--open-y': portrait.openY } as CSSProperties}
+    >
+      <h1 className="visually-hidden">
+        {site.site.title}
+      </h1>
 
-  for (const locale of targetLocales) {
-    dataByLocale[locale] = loadPageDataForLocale(locale);
-  }
+      <div className="stage">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="painting"
+          src="/portrait/b/painting.jpg"
+          alt="Oil portrait of Na LI smiling, the top of her head opened like torn paper"
+          width={portrait.paintingPixels[0]}
+          height={portrait.paintingPixels[1]}
+          fetchPriority="high"
+        />
+        {/* eyes: irises slide toward the idea being popped, hovered or chosen (IdeaStream sets --look-x/--look-y) */}
+        <div className="eyes" aria-hidden="true">
+          {portrait.eyes.map((eye, index) => (
+            <div
+              key={index}
+              className="eye"
+              style={
+                {
+                  left: `${eye.left * 100}%`,
+                  top: `${eye.top * 100}%`,
+                  width: `${eye.width * 100}%`,
+                  height: `${eye.height * 100}%`,
+                  '--white': `url("/portrait/b/eye-${index}-white.png")`,
+                  '--shift-x': `${eye.shiftX * 100}%`,
+                  '--shift-y': `${eye.shiftY * 100}%`,
+                  '--lid-top': eye.lidTop,
+                  '--lid-bottom': eye.lidBottom,
+                } as CSSProperties
+              }
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                className="iris"
+                src={`/portrait/b/eye-${index}-iris.png`}
+                alt=""
+                style={{
+                  left: `${eye.iris.left * 100}%`,
+                  top: `${eye.iris.top * 100}%`,
+                  width: `${eye.iris.width * 100}%`,
+                  height: `${eye.iris.height * 100}%`,
+                }}
+              />
+            </div>
+          ))}
+        </div>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          className="lid"
+          src="/portrait/b/lid.png"
+          alt=""
+          width={portrait.lidPixels[0]}
+          height={portrait.lidPixels[1]}
+          style={{
+            left: `${portrait.lid.left * 100}%`,
+            top: `${portrait.lid.top * 100}%`,
+            width: `${portrait.lid.width * 100}%`,
+            height: `${portrait.lid.height * 100}%`,
+          }}
+        />
+        <IdeaStream
+          ideas={figures.map(({ slug, number, title, subtitle, image }) => ({ slug, number, title, subtitle, image }))}
+        />
+      </div>
 
-  if (!dataByLocale[runtimeI18n.defaultLocale]) {
-    dataByLocale[runtimeI18n.defaultLocale] = loadPageDataForLocale(undefined);
-  }
+      <dialog className="sheet-dialog" id="info" aria-labelledby="info-title">
+        <div className="sheet-dialog-inner">
+          <div className="sheet-bar">
+            <span className="sheet-bar-label">Info</span>
+            <button type="button" className="pill pill-solid" data-close>
+              Close
+            </button>
+          </div>
+          <div className="info">
+            <div>
+              <h2 id="info-title" className="info-name">
+                {site.site.title}
+              </h2>
+              <p className="info-role">Intellectual property and PCT communications, {site.social.location}</p>
+              <h3 className="info-label">Contact</h3>
+              {site.social.email && (
+                <a className="info-email" href={`mailto:${site.social.email}`}>
+                  {site.social.email}
+                </a>
+              )}
+              <h3 className="info-label">Elsewhere</h3>
+              <ul className="info-list">
+                {site.social.linkedin && (
+                  <li>
+                    <a href={site.social.linkedin} target="_blank" rel="noopener noreferrer">
+                      LinkedIn
+                    </a>
+                  </li>
+                )}
+                {pages.map((page) => (
+                  <li key={page.target}>
+                    <a href={`/${page.target}/`}>{page.title}</a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <Markdown className="prose info-bio">{bio}</Markdown>
+          </div>
+        </div>
+      </dialog>
 
-  return <HomePageClient dataByLocale={dataByLocale} defaultLocale={runtimeI18n.defaultLocale} />;
+      <HomeSheets />
+    </div>
+  );
 }
