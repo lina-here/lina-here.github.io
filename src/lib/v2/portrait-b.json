@@ -1,16 +1,16 @@
 {
   "ratio": 0.90884,
   "openX": 0.44337,
-  "openY": 0.25436,
+  "openY": 0.25366,
   "lid": {
     "left": 0.25138,
-    "top": 0.16211,
+    "top": 0.16312,
     "width": 0.38398,
-    "height": 0.13931
+    "height": 0.1388
   },
   "lidPixels": [
     834,
-    275
+    274
   ],
   "paintingPixels": [
     2172,

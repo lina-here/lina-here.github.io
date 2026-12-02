@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
+import CreditedImage from '@/components/v2/CreditedImage';
 import Markdown from '@/components/v2/Markdown';
 import { getFigures } from '@/lib/v2/data';
 
@@ -57,13 +58,27 @@ export default async function ProjectPage({ params }: { params: Promise<{ projec
                 <dd>{figure.tags.join(', ')}</dd>
               </>
             )}
-            {figure.photoCredit && (
-              <>
-                <dt>Image credit</dt>
-                <dd>{figure.photoCredit.replace(/^Credits?:\s*/i, '')}</dd>
-              </>
-            )}
           </dl>
+          {figure.stories && figure.stories.length > 0 && (
+            <section className="stories" aria-labelledby="stories-title">
+              <h2 id="stories-title" className="side-label">
+                Published stories
+              </h2>
+              <ul className="stories-list">
+                {figure.stories.map((story) => {
+                  const external = /^https?:/.test(story.link);
+                  return (
+                    <li key={story.link}>
+                      <a href={story.link} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                        <span className="stories-title">{story.title}</span>
+                        <span className="stories-meta">{[story.source, story.date].filter(Boolean).join(', ')}</span>
+                      </a>
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          )}
           {figure.link && (
             <a className="pill pill-solid" href={figure.link} target="_blank" rel="noopener noreferrer">
               Open {figure.title}
@@ -71,8 +86,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ projec
           )}
         </div>
         {figure.image && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="figure-detail-image" src={figure.image} alt={`Preview of ${figure.title}`} width={1600} height={900} />
+          <CreditedImage className="figure-detail-image" src={figure.image} alt={`Preview of ${figure.title}`} credit={figure.photoCredit} />
         )}
       </div>
       <nav className="project-page-steps" aria-label="More projects">

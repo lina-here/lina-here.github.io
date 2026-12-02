@@ -33,6 +33,8 @@ export interface CardItem {
     image?: string;
     images?: string[];
     photoCredit?: string;
+    /** published pieces in a series (PCT Stories): title, when, where, link */
+    stories?: { title: string; date?: string; source?: string; link: string }[];
     embed?: {
         src: string;
         title: string;

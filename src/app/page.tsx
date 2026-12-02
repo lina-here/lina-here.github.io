@@ -2,9 +2,10 @@ import type { Metadata } from 'next';
 import type { CSSProperties } from 'react';
 import HomeSheets from '@/components/v2/HomeSheets';
 import Markdown from '@/components/v2/Markdown';
+import ScratchReveal from '@/components/v2/ScratchReveal';
 import IdeaStream from '@/components/v2/IdeaStream';
 import { getMarkdownContent } from '@/lib/content';
-import { getFigures, getNavigation, getSite } from '@/lib/v2/data';
+import { getFigures, getMenu, getSite } from '@/lib/v2/data';
 import portrait from '@/lib/v2/portrait-b.json';
 
 export const metadata: Metadata = { alternates: { canonical: '/' } };
@@ -14,7 +15,7 @@ export default function Home() {
   const site = getSite();
   const figures = getFigures();
   const bio = getMarkdownContent('bio.md').replace(/[🥇🥈🥉]\s*/gu, '');
-  const pages = getNavigation().filter((item) => item.type === 'page');
+  const pages = getMenu().filter((item) => item.type === 'page');
 
   return (
     <div
@@ -102,12 +103,18 @@ export default function Home() {
               <h2 id="info-title" className="info-name">
                 {site.site.title}
               </h2>
-              <p className="info-role">Intellectual property and PCT communications, {site.social.location}</p>
+              <p className="info-role">Intellectual property and PCT communications</p>
+              <p className="info-pitch">
+                Looking for advice on international job experience, help improving how your content is displayed, or a
+                project manager? Or would you just like a chat?
+              </p>
               <h3 className="info-label">Contact</h3>
               {site.social.email && (
-                <a className="info-email" href={`mailto:${site.social.email}`}>
-                  {site.social.email}
-                </a>
+                <ScratchReveal>
+                  <a className="info-email" href={`mailto:${site.social.email}`}>
+                    {site.social.email}
+                  </a>
+                </ScratchReveal>
               )}
               <h3 className="info-label">Elsewhere</h3>
               <ul className="info-list">

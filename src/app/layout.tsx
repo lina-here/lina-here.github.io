@@ -20,7 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
   const config = getSite();
   return {
     metadataBase: new URL(SITE_URL),
-    title: { default: `${config.site.title}, intellectual property and communications`, template: `%s | ${config.site.title}, IP and communications` },
+    // link-preview name (Lina 2026-12-02)
+    title: { default: `${config.site.title}, innovation and communication`, template: `%s | ${config.site.title}, innovation and communication` },
     description: config.site.description,
     authors: [{ name: config.author.name }],
     icons: { icon: config.site.favicon },
@@ -28,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website',
       locale: 'en_US',
       url: SITE_URL,
-      title: config.site.title,
+      title: `${config.site.title}, innovation and communication`,
       description: config.site.description,
       siteName: config.site.title,
       images: [{ url: '/projects/patent-atlas.png', width: 1600, height: 900 }],

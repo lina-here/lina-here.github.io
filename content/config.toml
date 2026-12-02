@@ -48,6 +48,7 @@ title = "Spotlight"
 type = "page"
 target = "articles"
 href = "/articles"
+hidden = true  # off the menus; /articles/ stays live (linked from PCT Stories)
 
 [[navigation]]
 title = "Projects"

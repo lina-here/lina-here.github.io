@@ -23,6 +23,17 @@ link = "https://www.linkedin.com/in/na-li-wkc/"
 image = "/projects/pct-stories.png"
 photoCredit = "Credits: Na LI"
 
+[[items.stories]]
+title = "Nobel Prize 2025: the 200 PCT applications behind the breakthroughs"
+date = "10 December 2025"
+source = "WIPO Magazine"
+link = "https://www.wipo.int/en/web/wipo-magazine/articles/nobel-prize-2025-the-200-pct-applications-behind-the-breakthroughs-86102"
+
+[[items.stories]]
+title = "GoPro: capturing innovation through the PCT system"
+source = "Spotlight on this site"
+link = "/articles/"
+
 [[items]]
 title = "PCT Newsletters"
 subtitle = "Knowledge and updates"

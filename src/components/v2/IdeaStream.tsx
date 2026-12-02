@@ -1,7 +1,7 @@
 'use client';
 
-// Projects pop out of the opened head one at a time (docs/v2-design.md D12).
-// Every POP_MS a new idea pops; each lives LIFE_MS, so about three float at once.
+// Projects pop out of the opened head one at a time (docs/v2-design.md D12, D15).
+// Every POP_MS a new idea pops and stays at its own spot until all are out; then the eyes wander between them.
 // Ideas drift gently while they float; hover or focus pauses everything and grows the idea.
 // Click: the chosen idea swells, the others fade, then its project page opens (/projects/<slug>/).
 import Link from 'next/link';
@@ -17,21 +17,26 @@ export interface StreamIdea {
   image?: string;
 }
 
-const POP_MS = 3000;
-const FIRST_POP_MS = 1300; // after the lid lifts off
-const LIVE_COUNT = 3;
+const POP_MS = 2300;
+const FIRST_POP_MS = 1100; // after the lid lifts off
+const WANDER_MS = 3600; // all out: eyes move to another idea
 const CHOOSE_MS = 550; // swell before the project page opens
-const LAND_MS = 1900; // the newest idea has settled: eyes turn to it
+const LAND_MS = 1300; // the newest idea has settled: eyes turn to it
 const GAZE_REACH_PX = 260; // idea this far from the eyes = iris at the edge
 const SHAPES = ['bubble', 'cloud', 'bulb', 'card'] as const;
-// Resting spots relative to the head opening, in % of the painting's width: desktop dx,dy | phone dx,dy.
+// One resting spot per idea, relative to the head opening, in % of the painting's width: desktop dx,dy | phone dx,dy.
+// Desktop: a fan over the head, alternating sides so the eyes swing; phone: three rows above the head.
+// Ideas beyond the last spot reuse spots (content has 9 projects).
 const SPOTS = [
-  { dx: -28, dy: 0, mdx: -10, mdy: -8 },
-  { dx: 24, dy: -4, mdx: 9, mdy: -14 },
-  { dx: -18, dy: -7, mdx: -4, mdy: -19 },
-  { dx: 33, dy: 6, mdx: 11, mdy: -6 },
-  { dx: -38, dy: 12, mdx: -12, mdy: -16 },
-  { dx: 13, dy: -7, mdx: 4, mdy: -10 },
+  { dx: -27, dy: -7, mdx: -16, mdy: -14 },
+  { dx: 27, dy: -7, mdx: 16, mdy: -14 },
+  { dx: -8, dy: -6, mdx: -5.5, mdy: -14 },
+  { dx: 16, dy: -13, mdx: 12, mdy: -24 },
+  { dx: -34, dy: 3, mdx: -16, mdy: -5 },
+  { dx: 0, dy: -15, mdx: 0, mdy: -24 },
+  { dx: 34, dy: 3, mdx: 16, mdy: -5 },
+  { dx: -16, dy: -13, mdx: -12, mdy: -24 },
+  { dx: 8, dy: -6, mdx: 5.5, mdy: -14 },
 ];
 
 export default function IdeaStream({ ideas }: { ideas: StreamIdea[] }) {
@@ -64,22 +69,33 @@ export default function IdeaStream({ ideas }: { ideas: StreamIdea[] }) {
     return () => window.clearTimeout(timer);
   }, [tick, still, paused, chosen, lookAt]);
 
+  const count = ideas.length;
+  const done = tick >= count - 1;
+
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setStill(true);
-      setTick(LIVE_COUNT - 1);
+      setTick(count - 1);
       return;
     }
-    if (paused || chosen !== null) return;
+    if (done || paused || chosen !== null) return;
     const timer = window.setTimeout(() => setTick((value) => value + 1), tick < 0 ? FIRST_POP_MS : POP_MS);
     return () => window.clearTimeout(timer);
-  }, [tick, paused, chosen]);
+  }, [tick, paused, chosen, done, count]);
 
-  const count = ideas.length;
-  const live = [];
-  for (let born = Math.max(0, tick - LIVE_COUNT + 1); born <= tick; born += 1) live.push(born);
-  const current = ideas[Math.max(tick, 0) % count];
-  const upNext = [1, 2, 3].map((step) => ideas[(Math.max(tick, 0) + step) % count]);
+  // all out: the eyes keep moving, from one idea to another
+  useEffect(() => {
+    if (!done || still || paused || chosen !== null) return;
+    const timer = window.setInterval(() => {
+      const shown = listRef.current?.children;
+      if (shown && shown.length) lookAt(shown[Math.floor(Math.random() * shown.length)]);
+    }, WANDER_MS);
+    return () => window.clearInterval(timer);
+  }, [done, still, paused, chosen, lookAt]);
+
+  const live = Array.from({ length: Math.max(0, Math.min(tick + 1, count)) }, (_, born) => born);
+  const current = ideas[Math.max(tick, 0)];
+  const upNext = ideas.slice(tick + 1, tick + 4);
 
   const choose = (event: MouseEvent<HTMLAnchorElement>, born: number, href: string) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -100,7 +116,7 @@ export default function IdeaStream({ ideas }: { ideas: StreamIdea[] }) {
     <>
       <ul ref={listRef} className={`ideas${paused ? ' is-paused' : ''}${still ? ' is-still' : ''}${chosen !== null ? ' has-chosen' : ''}`} aria-label="Projects popping out" {...pauseProps}>
         {live.map((born) => {
-          const idea = ideas[born % count];
+          const idea = ideas[born];
           const spot = SPOTS[born % SPOTS.length];
           const style = {
             '--dx': spot.dx,
@@ -138,14 +154,15 @@ export default function IdeaStream({ ideas }: { ideas: StreamIdea[] }) {
 
       <aside className="side" {...pauseProps}>
         <p className="side-hint">Ideas keep popping out of my head. Click one to see the project it became.</p>
-        {tick >= 0 && current && (
+        {done && <p className="side-label">All {count} ideas are out</p>}
+        {tick >= 0 && !done && current && (
           <>
             <p className="side-label">Popping out now</p>
             <Link key={tick} className="side-now" href={`/projects/${current.slug}/`}>
               <span className="side-now-title">{current.title}</span>
               {current.subtitle && <span className="side-now-subtitle">{current.subtitle}</span>}
             </Link>
-            <p className="side-label">Up next</p>
+            {upNext.length > 0 && <p className="side-label">Up next</p>}
             <ol className="side-list">
               {upNext.map((idea) => (
                 <li key={idea.slug}>

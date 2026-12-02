@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { getMarkdownContent, getPageConfig } from '@/lib/content';
 import { getFigures, getNavigation, slugify } from '@/lib/v2/data';
+import CreditedImage from '@/components/v2/CreditedImage';
 import Markdown from '@/components/v2/Markdown';
 import type { BasePageConfig, CardPageConfig, TextPageConfig } from '@/types/page';
 
@@ -56,12 +57,6 @@ function ProjectsSheet({ config }: { config: CardPageConfig }) {
                     <dd>{figure.tags.join(', ')}</dd>
                   </>
                 )}
-                {figure.photoCredit && (
-                  <>
-                    <dt>Image credit</dt>
-                    <dd>{figure.photoCredit.replace(/^Credits?:\s*/i, '')}</dd>
-                  </>
-                )}
               </dl>
               {figure.link && (
                 <a className="pill pill-solid" href={figure.link} target="_blank" rel="noopener noreferrer">
@@ -70,8 +65,7 @@ function ProjectsSheet({ config }: { config: CardPageConfig }) {
               )}
             </div>
             {figure.image && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img className="project-entry-image" src={figure.image} alt={`Preview of ${figure.title}`} width={1600} height={900} loading="lazy" />
+              <CreditedImage className="project-entry-image" src={figure.image} alt={`Preview of ${figure.title}`} credit={figure.photoCredit} lazy />
             )}
           </li>
         ))}
@@ -97,14 +91,13 @@ function GallerySheet({ config }: { config: CardPageConfig }) {
               />
             ) : (
               (item.images ?? (item.image ? [item.image] : [])).map((src, index) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
+                <CreditedImage
                   key={src}
                   src={src}
                   alt={index === 0 ? item.title : `${item.title}, photo ${index + 1}`}
-                  width={1600}
+                  credit={index === 0 ? item.photoCredit : undefined}
                   height={1200}
-                  loading="lazy"
+                  lazy
                 />
               ))
             )}
@@ -112,7 +105,6 @@ function GallerySheet({ config }: { config: CardPageConfig }) {
               <div className="gallery-caption">
                 <h2 className="gallery-title">{item.title}</h2>
                 {item.subtitle && <p>{item.subtitle}</p>}
-                {item.photoCredit && <p className="gallery-credit">{item.photoCredit}</p>}
               </div>
             )}
           </li>

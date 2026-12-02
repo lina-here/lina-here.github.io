@@ -3,6 +3,7 @@
   --ground: #430c0f; /* edge colour of public/portrait/b/painting.jpg */
   --ground-deep: #2c0609;
   --cream: #f6ede4;
+  --rose: #d4a3ab; /* old-school grey pink (Lina 2026-12-02) */
   --cream-muted: rgba(246, 237, 228, 0.72);
   --line: rgba(246, 237, 228, 0.3);
   --lip: #c8372d;
@@ -13,7 +14,7 @@
   --mono: var(--font-mono), ui-monospace, 'Courier New', monospace;
   --pad: clamp(18px, 2.6vw, 36px);
   --content-max: 1200px;
-  --flecks: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='.8' seed='21'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .94  34 0 0 0 -25.6'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+  --flecks: url("/flecks.svg"); /* art/make_flecks.py */
   --grain: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.3 -.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   --shape-bubble: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M52 4C76 4 96 21 96 43S76 82 52 82c-7 0-13-1-19-4L10 94l7-22C10 64 6 54 6 43 6 21 28 4 52 4Z'/></svg>");
   --shape-cloud: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M26 84C12 84 3 74 3 62c0-11 8-20 19-22 1-17 14-30 31-30 13 0 24 8 29 19 10 2 16 11 16 21 0 4-1 8-3 11 3 4 4 7 4 11 0 7-6 12-13 12Z'/></svg>");
@@ -55,7 +56,7 @@ body::after {
   inset: -50%;
   z-index: 40;
   pointer-events: none;
-  opacity: 0.1;
+  opacity: 0.05;
   mix-blend-mode: overlay;
   background-image: var(--grain);
   animation: grain 1.2s steps(6) infinite;
@@ -339,31 +340,23 @@ body:has(.home) .site-footer {
   width: var(--idea-size);
   height: var(--idea-size);
   margin: calc(var(--idea-size) / -2) 0 0 calc(var(--idea-size) / -2);
-  animation: idea-life 9s cubic-bezier(0.3, 0.6, 0.3, 1) both;
+  animation: idea-life 1.5s cubic-bezier(0.3, 0.6, 0.3, 1) both;
 }
 
-/* gentle pop: rise out of the opening, ease to rest without overshoot, drift up and fade */
+/* gentle pop: rise out of the opening and settle at its spot, where it stays (D15) */
 @keyframes idea-life {
   0% {
     translate: calc(var(--x) * -1) calc(var(--y) * -1);
     scale: 0.3;
     opacity: 0;
   }
-  8% {
-    opacity: 1;
-  }
-  22% {
-    translate: 0 0;
-    scale: 1;
-  }
-  84% {
-    translate: 0 calc(-1.5 * var(--unit));
+  25% {
     opacity: 1;
   }
   100% {
-    translate: 0 calc(-4 * var(--unit));
-    scale: 0.92;
-    opacity: 0;
+    translate: 0 0;
+    scale: 1;
+    opacity: 1;
   }
 }
 
@@ -480,6 +473,7 @@ body:has(.home) .site-footer {
 }
 
 .side-hint {
+  color: var(--rose);
   font-family: var(--serif);
   font-size: 23px;
   line-height: 1.15;
@@ -680,7 +674,31 @@ body:has(.home) .site-footer {
 .figure-detail-image,
 .project-entry-image {
   width: 100%;
+}
+
+/* image with its credit printed on it (CreditedImage.tsx) */
+.credited {
+  position: relative;
+  margin: 0;
+}
+
+.credited img {
+  display: block;
+  width: 100%;
   border-radius: 6px;
+}
+
+.image-credit {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(20, 4, 8, 0.6);
+  color: #fff6ef;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
 }
 
 .fields {
@@ -951,7 +969,7 @@ main:not(:has(.home)) {
   border-radius: 6px;
 }
 
-.gallery-item img + img {
+.gallery-item .credited + .credited {
   margin-top: 8px;
 }
 
@@ -980,11 +998,6 @@ main:not(:has(.home)) {
   line-height: 1.2;
   letter-spacing: 0;
   margin: 0;
-}
-
-.gallery-credit {
-  font-size: 12px;
-  text-transform: uppercase;
 }
 
 .credentials {
@@ -1231,4 +1244,66 @@ main:not(:has(.home)) {
 .project-entry-title a:hover,
 .project-entry-title a:focus-visible {
   text-decoration: underline;
+}
+
+.stories {
+  margin: 8px 0 28px;
+}
+
+.stories-list {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  border-top: 1px solid currentColor;
+}
+
+.stories-list a {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  text-decoration: none;
+}
+
+.stories-title {
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.25;
+}
+
+.stories-meta {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.stories-list a:hover .stories-title,
+.stories-list a:focus-visible .stories-title {
+  text-decoration: underline;
+}
+
+/* Info: a line on what to get in touch about, then the rub-to-reveal email (ScratchReveal.tsx) */
+.info-pitch {
+  max-width: 34ch;
+  margin: 0 0 28px;
+  color: var(--rose);
+  font-family: var(--serif);
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.scratch {
+  position: relative;
+  display: inline-block;
+}
+
+.scratch-paint {
+  position: absolute;
+  inset: -8px -12px;
+  width: calc(100% + 24px);
+  height: calc(100% + 16px);
+  cursor: crosshair;
+  touch-action: none;
 }

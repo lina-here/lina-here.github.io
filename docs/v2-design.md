@@ -108,3 +108,11 @@ mobile: sheet full width, fields stacked, Fig. 1 under abstract, drawings 2-col.
 - Name everywhere = "Na LI" (no parentheses, no "Lina"; LI capitals). Published author lines in cv.md keep "Na Li" as published.
 - Chinese version stays off (config.toml [i18n] enabled = false). No light/dark theme switch.
 - Bio opens with innovation (content/bio.md first paragraph).
+
+## D15 Lina's feedback 4 (2026-12-02)
+- Link previews/titles: "Na LI, innovation and communication" (layout.tsx). Info role line without location.
+- Flecks: sparse irregular pixel specks (art/make_flecks.py -> public/flecks.svg; painting flecks fewer/fainter); grain halved. Round dense dots read as too obvious, crowded the CV.
+- Spotlight off menus (config.toml `hidden`), /articles/ kept; PCT Stories project lists published stories (projects.toml `[[items.stories]]`).
+- Image credit printed on the image (CreditedImage.tsx), not in the field list.
+- Ideas: pop every 2.3 s, stay at their own spot (one per project), then the eyes wander between them. Hint text old-school grey pink (--rose).
+- Info: "what to get in touch about" line; email under a pink brush stroke, rubbed away to read (ScratchReveal.tsx; focus reveals for keyboard).

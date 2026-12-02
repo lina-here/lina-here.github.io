@@ -42,7 +42,12 @@ export function getInterests(): string[] {
   return about?.profile?.research_interests ?? [];
 }
 
-/** Pages in the top bar: config navigation without the home entry. */
+/** Every page the site builds: config navigation without the home entry. */
 export function getNavigation() {
   return getSite().navigation.filter((item) => item.href !== '/');
+}
+
+/** Pages shown in menus (top bar, Info): navigation without entries marked `hidden = true` (page still built). */
+export function getMenu() {
+  return getNavigation().filter((item) => !item.hidden);
 }

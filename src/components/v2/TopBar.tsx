@@ -1,9 +1,9 @@
 import Link from 'next/link';
-import { getFigures, getNavigation, getSite } from '@/lib/v2/data';
+import { getFigures, getMenu, getSite } from '@/lib/v2/data';
 
 export default function TopBar() {
   const site = getSite();
-  const textLinks = getNavigation().filter((item) => item.target !== 'projects');
+  const textLinks = getMenu().filter((item) => item.target !== 'projects');
   const projectCount = getFigures().length;
   return (
     <header className="topbar">

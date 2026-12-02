@@ -132,11 +132,11 @@ async ({src, P}) => {
   const [fleck, fk] = make();
   const dot = (x, y, size, a) => { fk.fillStyle = `rgba(255,250,246,${a.toFixed(2)})`;
     fk.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(size)), Math.max(1, Math.round(size))); };
-  for (let k = 0; k < P.flecks; k++) dot(range(0, W), range(0, H), range(1, 3.4) * S, range(0.45, 1));
+  for (let k = 0; k < P.flecks; k++) dot(range(0, W), range(0, H), range(1, 2.6) * S, range(0.2, 0.6));
   for (let c = 0; c < P.sprays; c++) {
-    const x0 = range(0, W), y0 = range(0, H), spread = range(18, 70) * S, count = Math.round(range(12, 45));
+    const x0 = range(0, W), y0 = range(0, H), spread = range(40, 110) * S, count = Math.round(range(6, 18));
     for (let k = 0; k < count; k++) { const rr = spread * Math.sqrt(rand()), aa = range(0, 6.283);
-      dot(x0 + Math.cos(aa) * rr, y0 + Math.sin(aa) * rr, range(1, 2.6) * S, range(0.35, 0.95)); }
+      dot(x0 + Math.cos(aa) * rr, y0 + Math.sin(aa) * rr, range(1, 2.2) * S, range(0.2, 0.55)); }
   }
   fk.globalCompositeOperation = 'destination-in'; fk.drawImage(groundMask, 0, 0);
 
@@ -221,7 +221,7 @@ def main() -> None:
     params = {'scale': SCALE, 'extend': EXTEND, 'blur': BLUR, 'cutX': CUT_X, 'cutY': CUT_Y, 'holeRx': HOLE_RX,
               'holeRy': HOLE_RY, 'domeRx': DOME_RX, 'crownH': CROWN_H, 'tile': TILE, 'face': FACE, 'seed': SEED,
               'eyes': json.loads((ROOT / 'art' / 'eyes-b.json').read_text()), 'lookX': LOOK_X, 'lookY': LOOK_Y,
-              'strokes': 60, 'flecks': 2600, 'sprays': 40}
+              'strokes': 60, 'flecks': 900, 'sprays': 14}
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         page = browser.new_page()
