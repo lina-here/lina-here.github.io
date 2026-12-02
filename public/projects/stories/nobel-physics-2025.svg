@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#f3e7df"/>
+  <g fill="none" stroke="#430c0f" stroke-width="2" opacity="0.55">
+    <path d="M60 300 C 160 300, 180 150, 260 150 S 360 300, 460 300 S 560 150, 640 150 S 720 300, 760 300"/>
+    <path d="M60 330 C 160 330, 180 210, 260 210 S 360 330, 460 330 S 560 210, 640 210 S 720 330, 760 330" opacity="0.6"/>
+    <rect x="520" y="60" width="200" height="120" rx="6"/>
+    <path d="M540 90h160M540 120h160M540 150h160M570 70v100M620 70v100M670 70v100" opacity="0.6"/>
+  </g>
+  <text x="60" y="100" font-family="Georgia, serif" font-size="40" fill="#430c0f">Nobel Prize</text>
+  <text x="60" y="148" font-family="Georgia, serif" font-size="40" fill="#430c0f">in Physics 2025</text>
+  <text x="60" y="400" font-family="Menlo, monospace" font-size="18" letter-spacing="1" fill="#430c0f">Quantum tunnelling on a chip, and the PCT</text>
+</svg>

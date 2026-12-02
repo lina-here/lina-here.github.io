@@ -1246,24 +1246,61 @@ main:not(:has(.home)) {
   text-decoration: underline;
 }
 
+/* PCT Stories: full-width grid below the project header, one picture per story (Lina 2026-12-02: "more balanced") */
 .stories {
-  margin: 8px 0 28px;
-}
-
-.stories-list {
-  list-style: none;
-  margin: 10px 0 0;
-  padding: 0;
+  margin: 64px 0 24px;
+  padding-top: 22px;
   border-top: 1px solid currentColor;
 }
 
-.stories-list a {
+.stories-heading {
+  margin: 0 0 28px;
+  font-family: var(--serif);
+  font-size: clamp(28px, 3.2vw, 40px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.stories-count {
+  font-family: var(--mono);
+  font-size: 14px;
+  vertical-align: super;
+  opacity: 0.7;
+}
+
+.stories-list {
   display: grid;
-  gap: 4px;
-  padding: 14px 0;
-  border-bottom: 1px solid currentColor;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 48px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.story {
+  display: grid;
+  align-content: start;
+  gap: 10px;
   color: inherit;
   text-decoration: none;
+}
+
+/* post images are white slides of mixed shapes: shown whole on white; photos (imageFit = "cover") fill the frame */
+.story-image img {
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #fefdfc; /* near-white: blends with the white slides */
+  transition: transform 0.35s ease;
+}
+
+.story-image-cover img {
+  object-fit: cover;
+}
+
+.story-image {
+  overflow: hidden;
+  border-radius: 6px;
+  margin-bottom: 6px;
 }
 
 .stories-title {
@@ -1277,18 +1314,43 @@ main:not(:has(.home)) {
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  opacity: 0.8;
 }
 
 .stories-summary {
-  max-width: 62ch;
   font-family: var(--serif);
   font-size: 16px;
   line-height: 1.5;
+  opacity: 0.88;
 }
 
-.stories-list a:hover .stories-title,
-.stories-list a:focus-visible .stories-title {
+.story:hover .stories-title,
+.story:focus-visible .stories-title {
   text-decoration: underline;
+}
+
+.story:hover .story-image img,
+.story:focus-visible .story-image img {
+  transform: scale(1.03);
+}
+
+@media (max-width: 1000px) {
+  .stories-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .stories-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .story-image img {
+    transition: none;
+  }
 }
 
 /* Info: a line on what to get in touch about, then the rub-to-reveal email (ScratchReveal.tsx) */

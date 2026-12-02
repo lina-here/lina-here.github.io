@@ -29,6 +29,8 @@ date = "5 October 2026"
 source = "LinkedIn"
 summary = "The laureates hold more than 100 patents on light-gated ion channels and optogenetics. Six PCT applications sit at the heart of that portfolio, from the 2003 filing on light-activated ion channels to a February 2026 filing on diagnosing and treating psychiatric disorders."
 link = "https://www.linkedin.com/posts/na-li-wkc_the-2026-nobel-prize-in-physiology-or-medicine-share-7512905084536782848-S48U/"
+image = "/projects/stories/nobel-medicine-2026.jpg"
+credit = "Ill. Niklas Elmehed © Nobel Prize Outreach"
 
 [[items.stories]]
 title = "What's new at Meta Connect 2026? The patents behind the launches"
@@ -36,6 +38,8 @@ date = "25 September 2026"
 source = "LinkedIn"
 summary = "The Muse AI agent, hearing enhancement in smart glasses, new Ray-Ban styles, ultra-light VR glasses and the Muse Charm keychain, each matched with the PCT filings or design registrations behind it."
 link = "https://www.linkedin.com/posts/na-li-wkc_metaconnect-patentanalytics-intellectualproperty-share-7509186628335079424-sIk8/"
+image = "/projects/stories/meta-connect-2026.jpg"
+credit = "Na LI"
 
 [[items.stories]]
 title = "Anthropic's notable invention: AI agents for user interface task workflow automation"
@@ -43,12 +47,17 @@ date = "16 June 2026"
 source = "LinkedIn"
 summary = "Anthropic's broadest patent application so far, WO/2025/199330, filed on 20 March 2025. It claims priority from 16 earlier US filings and covers AI agents that read multimodal interfaces, turn user actions into commands and replay task workflows. Several related US patents have already been granted."
 link = "https://www.linkedin.com/posts/na-li-wkc_ai-patents-innovation-share-7472551010297856002-BIMR/"
+image = "/projects/stories/anthropic-ui-agents.jpg"
+credit = "Na LI"
 
 [[items.stories]]
 title = "Nobel Prize 2025: the 200 PCT applications behind the breakthroughs"
 date = "10 December 2025"
 source = "WIPO Magazine"
 link = "https://www.wipo.int/en/web/wipo-magazine/articles/nobel-prize-2025-the-200-pct-applications-behind-the-breakthroughs-86102"
+image = "/projects/stories/nobel-2025-wipo-magazine.jpg"
+imageFit = "cover"
+credit = "WIPO Magazine"
 
 [[items.stories]]
 title = "Apple and the PCT: from the 2007 multi-touch patent to 2025 filings"
@@ -56,6 +65,8 @@ date = "27 October 2025"
 source = "LinkedIn"
 summary = "About 87,000 Apple filing records in PATENTSCOPE, more than 10,000 of them through the PCT. The post follows the multi-touch invention from the first iPhone, looks at 620 Apple PCT applications published in 2025, and sums up Apple's approach to licensing standard essential patents."
 link = "https://www.linkedin.com/posts/na-li-wkc_apple-patent-pct-share-7388676710986113024-tQMo/"
+image = "/projects/stories/apple-pct.jpg"
+credit = "Na LI"
 
 [[items.stories]]
 title = "9 PCT filings behind TIME's Best Inventions 2025 in robotics"
@@ -63,6 +74,8 @@ date = "17 October 2025"
 source = "LinkedIn"
 summary = "Figure AI's household robot Figure 03 and Unitree's R1 quadruped, with the PCT applications that protect their hips, heads, actuators and leg drives."
 link = "https://www.linkedin.com/posts/na-li-wkc_time-bestinventions2025-robotics-share-7384903695458779136-vC6D/"
+image = "/projects/stories/time-robotics-2025.jpg"
+credit = "Na LI"
 
 [[items.stories]]
 title = "Water-saving showerheads also use the PCT"
@@ -70,6 +83,8 @@ date = "14 October 2025"
 source = "LinkedIn"
 summary = "A trip to the supermarket led to a patent search. Water-saving, high-pressure showerheads turn out to be well covered by PCT applications, from a swirl-pot shower head engine to a multifunction showerhead with automatic return."
 link = "https://www.linkedin.com/posts/na-li-wkc_water-saving-technology-in-showerheads-also-share-7383940521880182785-eiOp/"
+image = "/projects/stories/showerheads.jpg"
+credit = "Na LI"
 
 [[items.stories]]
 title = "The 2025 economics Nobel: innovation-driven growth, and why patents matter"
@@ -77,6 +92,8 @@ date = "13 October 2025"
 source = "LinkedIn"
 summary = "Joel Mokyr, Philippe Aghion and Peter Howitt explained innovation-driven economic growth. The post looks at how patents bridge new technology and the market."
 link = "https://www.linkedin.com/posts/na-li-wkc_innovationeconomy-patent-share-7383576742109642752-n2fL/"
+image = "/projects/stories/nobel-economics-2025.jpg"
+credit = "Ill. Niklas Elmehed © Nobel Prize Outreach"
 
 [[items.stories]]
 title = "Nobel Prize in Chemistry 2025: Omar Yaghi's patents"
@@ -84,6 +101,8 @@ date = "8 October 2025"
 source = "LinkedIn"
 summary = "356 patent applications name Omar Yaghi as inventor, 72 of them filed through the PCT. They run from his first PCT filing in 2002 on metal-organic frameworks to a 2025 publication on harvesting water from the air."
 link = "https://www.linkedin.com/posts/na-li-wkc_continue-on-the-nobel-prize-in-chemistry-share-7381805593142935552-WzFU/"
+image = "/projects/stories/nobel-chemistry-yaghi.jpg"
+credit = "Ill. Niklas Elmehed © Nobel Prize Outreach"
 
 [[items.stories]]
 title = "Nobel Prize in Chemistry 2025: metal-organic frameworks through a patent lens"
@@ -91,6 +110,8 @@ date = "8 October 2025"
 source = "LinkedIn"
 summary = "A PATENTSCOPE search on Richard Robson, Susumu Kitagawa and the compounds behind their discoveries. Kitagawa filed his first patent months before announcing his 1997 breakthrough, and more than 5,000 patent applications now involve his chemical structure."
 link = "https://www.linkedin.com/posts/na-li-wkc_susumu-kitagawa-richard-robson-and-omar-share-7381802136755388416-gDmP/"
+image = "/projects/stories/nobel-chemistry-mof.jpg"
+credit = "Ill. Niklas Elmehed © Nobel Prize Outreach"
 
 [[items.stories]]
 title = "Is the quantum computer really here? Nobel Prize in Physics 2025"
@@ -98,11 +119,14 @@ date = "7 October 2025"
 source = "LinkedIn"
 summary = "John Clarke, Michel Devoret and John Martinis showed quantum tunnelling on a chip. Each of the three has PCT applications for related inventions, granted in Europe, China, Japan, the United States and more."
 link = "https://www.linkedin.com/posts/na-li-wkc_is-quantum-computer-really-here-nobel-prize-share-7381407284582584320--DXx/"
+image = "/projects/stories/nobel-physics-2025.svg"
 
 [[items.stories]]
 title = "GoPro: capturing innovation through the PCT system"
 source = "Spotlight on this site"
 link = "/articles/"
+image = "/articles/go-pro/gopro-camera.jpeg"
+imageFit = "cover"
 
 [[items]]
 title = "PCT Newsletters"

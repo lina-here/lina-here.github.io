@@ -59,27 +59,6 @@ export default async function ProjectPage({ params }: { params: Promise<{ projec
               </>
             )}
           </dl>
-          {figure.stories && figure.stories.length > 0 && (
-            <section className="stories" aria-labelledby="stories-title">
-              <h2 id="stories-title" className="side-label">
-                Published stories
-              </h2>
-              <ul className="stories-list">
-                {figure.stories.map((story) => {
-                  const external = /^https?:/.test(story.link);
-                  return (
-                    <li key={story.link}>
-                      <a href={story.link} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                        <span className="stories-title">{story.title}</span>
-                        <span className="stories-meta">{[story.source, story.date].filter(Boolean).join(', ')}</span>
-                        {story.summary && <span className="stories-summary">{story.summary}</span>}
-                      </a>
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          )}
           {figure.link && (
             <a className="pill pill-solid" href={figure.link} target="_blank" rel="noopener noreferrer">
               Open {figure.title}
@@ -90,6 +69,28 @@ export default async function ProjectPage({ params }: { params: Promise<{ projec
           <CreditedImage className="figure-detail-image" src={figure.image} alt={`Preview of ${figure.title}`} credit={figure.photoCredit} />
         )}
       </div>
+      {figure.stories && figure.stories.length > 0 && (
+        <section className="stories" aria-labelledby="stories-title">
+          <h2 id="stories-title" className="stories-heading">
+            Published stories <span className="stories-count">{figure.stories.length}</span>
+          </h2>
+          <ul className="stories-list">
+            {figure.stories.map((story) => {
+              const external = /^https?:/.test(story.link);
+              return (
+                <li key={story.link}>
+                  <a href={story.link} className="story" {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+                    {story.image && <CreditedImage className={`story-image${story.imageFit === 'cover' ? ' story-image-cover' : ''}`} src={story.image} alt="" credit={story.credit} width={800} height={500} lazy />}
+                    <span className="stories-meta">{[story.date, story.source].filter(Boolean).join(', ')}</span>
+                    <span className="stories-title">{story.title}</span>
+                    {story.summary && <span className="stories-summary">{story.summary}</span>}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
       <nav className="project-page-steps" aria-label="More projects">
         <Link href={`/projects/${previous.slug}/`}>
           <span className="side-label">Previous</span>
