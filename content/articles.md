@@ -8,7 +8,7 @@ Photos: Pexels
 
 [GoPro, Inc.](https://gopro.com/) is an American technology company founded in 2002 by Nick Woodman. It manufactures action cameras and develops its own mobile apps and video-editing software. Widely recognized for its rugged, action-ready cameras, GoPro is also a frequent user of the [Patent Cooperation Treaty (PCT) system](https://www.wipo.int/pct/en/) to protect its technologies internationally.
 
-PCT is an international patent filing system administered by [WIPO](https://www.wipo.int?utm_source=chatgpt.com) that enables inventors and companies to seek patent protection for an invention in over 150 countries through a single international application, providing more time, searching information, and flexibility before deciding where to pursue patents nationally.
+PCT is an international patent filing system administered by [WIPO](https://www.wipo.int) that enables inventors and companies to seek patent protection for an invention in over 150 countries through a single international application, providing more time, searching information, and flexibility before deciding where to pursue patents nationally.
 
 ## GoPro's Patent Portfolio
 

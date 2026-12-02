@@ -124,9 +124,11 @@ image = "/projects/stories/nobel-physics-2025.svg"
 [[items.stories]]
 title = "GoPro: capturing innovation through the PCT system"
 source = "Spotlight on this site"
+summary = "How the action-camera maker protects its inventions abroad. GoPro has published more than 150 PCT applications since 2015, on 360-degree video, modular hardware and drone filming. The article follows one of them, a camera controller with a context-sensitive interface, and shows how the PCT search report and written opinion guide where GoPro seeks protection."
 link = "/articles/"
 image = "/articles/go-pro/gopro-camera.jpeg"
 imageFit = "cover"
+credit = "Pexels"
 
 [[items]]
 title = "PCT Newsletters"
