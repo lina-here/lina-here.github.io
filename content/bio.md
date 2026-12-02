@@ -1,10 +1,10 @@
 Na LI works on innovation, where intellectual property, digital transformation and smart cities meet. Her work focuses on international cooperation and knowledge sharing. She has five years of experience in communication, outreach, digital transformation, and project management.
 
-## 🥇 Policy research and advocacy at the intersection of Intellectual Property, technology, and global development
+## 🥇 Policy research and advocacy at the intersection of intellectual property, technology, and global development
 
-With domain knowledge of intellectual property and digital transformation. Her work focuses on how innovation, knowledge sharing, and emerging technologies can support economic growth and sustainable development. She worked as a Young Expert from 2024 to 2026 at the World Intellectual Property Organization (WIPO) and the International Telecommunication Union (ITU), contributing to global outreach initiatives, digital transformation projects, and knowledge-sharing platforms. Previously, she advised Chinese local governments and public services providers in China on smart cities and digital governance.
+She has domain knowledge of intellectual property and digital transformation. Her work focuses on how innovation, knowledge sharing, and emerging technologies can support economic growth and sustainable development. She worked as a Young Expert from 2024 to 2026 at the World Intellectual Property Organization (WIPO) and the International Telecommunication Union (ITU), contributing to global outreach initiatives, digital transformation projects, and knowledge-sharing platforms. Previously, she advised Chinese local governments and public service providers in China on smart cities and digital governance.
 
-Na LI holds a Master of Public Policy from UCLA (USA, 2020) and a Bachelor's degree in Law and Political Science from Zhejiang University(China, 2018). She was an exchange student at National Taiwan University for one semester (2016-2017).
+Na LI holds a Master of Public Policy from UCLA (USA, 2020) and a Bachelor's degree in Law and Political Science from Zhejiang University (China, 2018). She was an exchange student at National Taiwan University for one semester (2016-2017).
 
 ## 🥈 Communication experience in transforming complex technical and legal information into accessible knowledge
 
