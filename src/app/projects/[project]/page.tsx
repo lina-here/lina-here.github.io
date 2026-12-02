@@ -72,6 +72,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ projec
                       <a href={story.link} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
                         <span className="stories-title">{story.title}</span>
                         <span className="stories-meta">{[story.source, story.date].filter(Boolean).join(', ')}</span>
+                        {story.summary && <span className="stories-summary">{story.summary}</span>}
                       </a>
                     </li>
                   );

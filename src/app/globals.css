@@ -1279,6 +1279,13 @@ main:not(:has(.home)) {
   letter-spacing: 0.06em;
 }
 
+.stories-summary {
+  max-width: 62ch;
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
 .stories-list a:hover .stories-title,
 .stories-list a:focus-visible .stories-title {
   text-decoration: underline;
