@@ -26,10 +26,8 @@ export default function SiteFooter() {
           </li>
         )}
       </ul>
-      <p className="footer-meta">
-        {site.social.location}
-        {site.site.last_updated && <> · Updated {site.site.last_updated}</>}
-      </p>
+      {/* no location here (Lina 2026-12-02) */}
+      {site.site.last_updated && <p className="footer-meta">Updated {site.site.last_updated}</p>}
     </footer>
   );
 }
