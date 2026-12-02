@@ -103,7 +103,7 @@ export default function Home() {
               <h2 id="info-title" className="info-name">
                 {site.site.title}
               </h2>
-              <p className="info-role">Intellectual property and PCT communications</p>
+              <p className="info-role">Intellectual property, technology and innovation policy, and digital communication</p>
               <p className="info-pitch">
                 Looking for advice on international job experience, help improving how your content is displayed, or a
                 project manager? Or would you just like a chat?
