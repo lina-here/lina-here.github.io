@@ -36,6 +36,8 @@ export interface SiteConfig {
     type: 'section' | 'page' | 'link';
     target: string;
     href: string;
+    /** built but left off the menus */
+    hidden?: boolean;
   }>;
   sections?: Array<{
     id: string;

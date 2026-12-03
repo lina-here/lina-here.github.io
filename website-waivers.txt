@@ -1,0 +1,4 @@
+# website checker waivers for v2 (docs/v2-design.md). Pass with --waivers website-waivers.txt.
+waive screen-words articles, CV, projects and gallery are long-read reference pages; the front page is kept under the limit by hand
+waive colour-literal next/font emits its own font-family rule in generated CSS; authored CSS uses only tokens from globals.css
+waive wide-text only hit is the visually hidden h1 on the one-screen home page; visible text sits in the side panel and top bar

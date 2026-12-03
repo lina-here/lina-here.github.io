@@ -1,0 +1,53 @@
+{
+  "ratio": 0.90884,
+  "openX": 0.44337,
+  "openY": 0.25366,
+  "lid": {
+    "left": 0.25138,
+    "top": 0.16312,
+    "width": 0.38398,
+    "height": 0.1388
+  },
+  "lidPixels": [
+    834,
+    274
+  ],
+  "paintingPixels": [
+    2172,
+    1974
+  ],
+  "eyes": [
+    {
+      "left": 0.32781,
+      "top": 0.46555,
+      "width": 0.0709,
+      "height": 0.02533,
+      "iris": {
+        "left": 0.2938,
+        "top": -0.16,
+        "width": 0.4416,
+        "height": 1.36
+      },
+      "shiftX": 0.2868,
+      "shiftY": 0.0662,
+      "lidTop": "rgb(210,133,96)",
+      "lidBottom": "rgb(167,100,69)"
+    },
+    {
+      "left": 0.49632,
+      "top": 0.45593,
+      "width": 0.05985,
+      "height": 0.02736,
+      "iris": {
+        "left": 0.1538,
+        "top": -0.1389,
+        "width": 0.5077,
+        "height": 1.2222
+      },
+      "shiftX": 0.2955,
+      "shiftY": 0.0682,
+      "lidTop": "rgb(203,125,90)",
+      "lidBottom": "rgb(138,76,52)"
+    }
+  ]
+}
