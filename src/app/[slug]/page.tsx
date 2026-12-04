@@ -87,7 +87,7 @@ function GalleryMap({ items }: { items: CardItem[] }) {
     else if (item.place && !labels.has(item.place)) labels.set(item.place, item.spot!);
   }
   return (
-    <div className="gallery-map" role="group" aria-label="Where these photos were taken">
+    <div id="gallery-map" className="gallery-map" role="group" aria-label="Where these photos were taken">
       <svg className="gallery-map-threads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
         {placed
           .filter((item) => item.pin)
@@ -96,8 +96,11 @@ function GalleryMap({ items }: { items: CardItem[] }) {
           ))}
       </svg>
       {[...pins].map(([place, [x, y]]) => (
-        <span key={place} className="gallery-map-pin" style={{ left: `${x}%`, top: `${y}%` }}>
-          <span className="gallery-map-label">{place.split(',')[0]}</span>
+        <span key={place}>
+          <span className="gallery-map-pin" style={{ left: `${x}%`, top: `${y}%` }} />
+          <span className="gallery-map-label" style={{ left: `${x}%`, top: `${y}%` }}>
+            {place.split(',')[0]}
+          </span>
         </span>
       ))}
       {[...labels].map(([place, [x, y]]) => (
@@ -109,12 +112,14 @@ function GalleryMap({ items }: { items: CardItem[] }) {
         <a
           key={item.title}
           href={`#${slugify(item.title)}`}
-          className="gallery-map-photo"
+          className={`gallery-map-photo${(item.images?.length ?? 1) > 1 ? ' is-stack' : ''}`}
           style={{ left: `${item.spot![0]}%`, top: `${item.spot![1]}%`, '--tilt': `${(index % 2 ? 1 : -1) * (3 + (index % 3) * 2)}deg` } as CSSProperties}
           aria-label={`${item.title}${item.place ? `, ${item.place}` : ''}`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={item.image ?? item.images![0]} alt="" loading="lazy" width={300} height={300} />
+          {(item.images?.length ?? 1) > 1 && <span className="gallery-map-tag">{item.images!.length} photos</span>}
+          {item.embed && <span className="gallery-map-tag">▶ video</span>}
         </a>
       ))}
     </div>
@@ -126,39 +131,42 @@ function GallerySheet({ config }: { config: CardPageConfig }) {
     <article className="sheet">
       <SheetHead title={config.title} description={config.description} />
       <GalleryMap items={config.items} />
-      <ul className="gallery-grid">
-        {config.items.map((item) => (
-          <li key={item.title} id={slugify(item.title)} className="gallery-item">
-            {item.embed ? (
-              <iframe
-                className="gallery-embed"
-                src={item.embed.src}
-                title={item.embed.title}
-                height={item.embed.height ?? 400}
-                loading="lazy"
-              />
-            ) : (
-              (item.images ?? (item.image ? [item.image] : [])).map((src, index) => (
-                <CreditedImage
-                  key={src}
-                  src={src}
-                  alt={index === 0 ? item.title : `${item.title}, photo ${index + 1}`}
-                  credit={index === 0 ? item.photoCredit : undefined}
-                  height={1200}
-                  lazy
-                />
-              ))
-            )}
-            {!item.embed && (
-              <div className="gallery-caption">
+      {/* one detail card per photo, opened by its postcard (#slug, CSS :target, works without JS); no grid below (Lina 2026-12-04) */}
+      {config.items.map((item) => {
+        const photos = item.images ?? (item.image ? [item.image] : []);
+        return (
+          <section key={item.title} id={slugify(item.title)} className="gallery-detail" aria-labelledby={`${slugify(item.title)}-title`}>
+            <a className="gallery-detail-backdrop" href="#gallery-map" aria-label="Close" tabIndex={-1} />
+            <div className="gallery-detail-card">
+              <a className="gallery-detail-close pill" href="#gallery-map">
+                Close
+              </a>
+              <div className="gallery-detail-media">
+                {item.embed && (
+                  <iframe className="gallery-embed" src={item.embed.src} title={item.embed.title} height={item.embed.height ?? 400} loading="lazy" />
+                )}
+                {photos.map((src, index) => (
+                  <CreditedImage
+                    key={src}
+                    src={src}
+                    alt={index === 0 ? item.title : `${item.title}, photo ${index + 1}`}
+                    credit={index === 0 ? item.photoCredit : undefined}
+                    height={1200}
+                    lazy
+                  />
+                ))}
+              </div>
+              <div className="gallery-detail-text">
                 {item.place && <p className="gallery-place">{item.place}</p>}
-                <h2 className="gallery-title">{item.title}</h2>
+                <h2 id={`${slugify(item.title)}-title`} className="gallery-title">
+                  {item.title}
+                </h2>
                 {item.subtitle && <p>{item.subtitle}</p>}
               </div>
-            )}
-          </li>
-        ))}
-      </ul>
+            </div>
+          </section>
+        );
+      })}
     </article>
   );
 }

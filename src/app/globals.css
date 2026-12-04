@@ -1441,9 +1441,7 @@ main:not(:has(.home)) {
 }
 
 .gallery-map-label {
-  left: 14px;
-  top: 50%;
-  transform: translateY(-50%);
+  transform: translate(14px, -50%);
 }
 
 .gallery-map-note {
@@ -1460,6 +1458,29 @@ main:not(:has(.home)) {
   box-shadow: 0 8px 20px rgba(10, 0, 2, 0.45);
   transform: translate(-50%, -50%) rotate(var(--tilt, 0deg));
   transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* more than one photo: a second print peeks out behind */
+.gallery-map-photo.is-stack::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #f1dfd4;
+  border-radius: 2px;
+  box-shadow: 0 6px 16px rgba(10, 0, 2, 0.35);
+  transform: rotate(7deg) translate(6%, 2%);
+}
+
+.gallery-map-tag {
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: clamp(7px, 0.75vw, 10px);
+  white-space: nowrap;
+  color: var(--ground);
 }
 
 .gallery-map-photo img {
@@ -1495,7 +1516,7 @@ main:not(:has(.home)) {
   }
 
   .gallery-map-label {
-    left: 8px;
+    transform: translate(8px, -50%);
   }
 
   .gallery-map-label,
@@ -1507,5 +1528,111 @@ main:not(:has(.home)) {
 @media (prefers-reduced-motion: reduce) {
   .gallery-map-photo {
     transition: none;
+  }
+}
+
+/* Gallery detail card: opens over the map when its postcard is clicked (:target) */
+.gallery-detail {
+  display: none;
+}
+
+.gallery-detail:target {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.gallery-detail-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 3, 6, 0.72);
+}
+
+.gallery-detail-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 32px;
+  width: min(1080px, 100%);
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: 28px;
+  background: var(--ground);
+  border: 1px solid rgba(255, 246, 239, 0.25);
+  border-radius: 10px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+  animation: gallery-detail-in 0.28s ease;
+}
+
+.gallery-detail-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+}
+
+.gallery-detail-media {
+  display: grid;
+  gap: 14px;
+}
+
+.gallery-detail-media .gallery-embed {
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: #fff6ef;
+}
+
+.gallery-detail-text {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  padding-top: 48px;
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.gallery-detail-text .gallery-title {
+  margin: 0 0 12px;
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+@keyframes gallery-detail-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+@media (max-width: 760px) {
+  .gallery-detail:target {
+    padding: 10px;
+  }
+
+  .gallery-detail-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px;
+    max-height: calc(100vh - 20px);
+  }
+
+  .gallery-detail-text {
+    padding-top: 0;
+  }
+
+  .gallery-detail-media {
+    padding-top: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-detail-card {
+    animation: none;
   }
 }
