@@ -112,14 +112,14 @@ function GalleryMap({ items }: { items: CardItem[] }) {
         <a
           key={item.title}
           href={`#${slugify(item.title)}`}
-          className={`gallery-map-photo${(item.images?.length ?? 1) > 1 ? ' is-stack' : ''}`}
+          className={`gallery-map-photo${(item.images?.length ?? 1) > 1 ? ' is-stack' : ''}${item.embed ? ' is-video' : ''}`}
           style={{ left: `${item.spot![0]}%`, top: `${item.spot![1]}%`, '--tilt': `${(index % 2 ? 1 : -1) * (3 + (index % 3) * 2)}deg` } as CSSProperties}
           aria-label={`${item.title}${item.place ? `, ${item.place}` : ''}`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={item.image ?? item.images![0]} alt="" loading="lazy" width={300} height={300} />
           {(item.images?.length ?? 1) > 1 && <span className="gallery-map-tag">{item.images!.length} photos</span>}
-          {item.embed && <span className="gallery-map-tag">▶ video</span>}
+          {item.embed && <span className="gallery-map-tag">video</span>}
         </a>
       ))}
     </div>
@@ -133,7 +133,8 @@ function GallerySheet({ config }: { config: CardPageConfig }) {
       <GalleryMap items={config.items} />
       {/* one detail card per photo, opened by its postcard (#slug, CSS :target, works without JS); no grid below (Lina 2026-12-04) */}
       {config.items.map((item) => {
-        const photos = item.images ?? (item.image ? [item.image] : []);
+        // a video replaces the photos in its card (Lina 2026-12-04); the photo stays only as the postcard on the map
+        const photos = item.embed ? [] : (item.images ?? (item.image ? [item.image] : []));
         return (
           <section key={item.title} id={slugify(item.title)} className="gallery-detail" aria-labelledby={`${slugify(item.title)}-title`}>
             <a className="gallery-detail-backdrop" href="#gallery-map" aria-label="Close" tabIndex={-1} />
