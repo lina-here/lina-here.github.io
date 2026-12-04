@@ -26,8 +26,9 @@ title = "Youth creativity workshop"
 subtitle = "Creative learning and exchange with art, enjoy drawings together and sprint out new connections"
 image = "/gallery/photos/youth-creativity-workshop.jpg"
 photoCredit = "Photo: Gelise"
-place = "Place to add"
-spot = [81, 85]
+place = "Geneva, Switzerland"
+pin = [51.7, 24.9]
+spot = [26, 22]
 
 [[items]]
 title = "Innovation Exhibition of Inventions Geneva at Palexpo"
@@ -43,8 +44,9 @@ title = "World IP Day and the SDGs"
 subtitle = "Building a common future with innovation and creativity"
 image = "/gallery/photos/world-ip-day-sdgs.jpg"
 photoCredit = "Photo: Lise"
-place = "Place to add"
-spot = [92, 64]
+place = "Geneva, Switzerland"
+pin = [51.7, 24.9]
+spot = [74, 13]
 
 [items.embed]
 src = "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7189643134207725568?compact=1"
