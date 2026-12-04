@@ -5,7 +5,8 @@ import { getMarkdownContent, getPageConfig } from '@/lib/content';
 import { getFigures, getNavigation, slugify } from '@/lib/v2/data';
 import CreditedImage from '@/components/v2/CreditedImage';
 import Markdown from '@/components/v2/Markdown';
-import type { BasePageConfig, CardPageConfig, TextPageConfig } from '@/types/page';
+import type { CSSProperties } from 'react';
+import type { BasePageConfig, CardItem, CardPageConfig, TextPageConfig } from '@/types/page';
 
 export function generateStaticParams() {
   return getNavigation()
@@ -74,10 +75,57 @@ function ProjectsSheet({ config }: { config: CardPageConfig }) {
   );
 }
 
+// Gallery map (Lina 2026-12-04, art/galley ideas.png): photos pinned like postcards on a hand-drawn world map,
+// each near where it happened; a thread joins a photo to its pin. Click = jump to that photo's card below.
+function GalleryMap({ items }: { items: CardItem[] }) {
+  const placed = items.filter((item) => item.spot && (item.image || item.images?.length));
+  if (placed.length === 0) return null;
+  const pins = new Map<string, [number, number]>();
+  const labels = new Map<string, [number, number]>();
+  for (const item of placed) {
+    if (item.pin && item.place) pins.set(item.place, item.pin);
+    else if (item.place && !labels.has(item.place)) labels.set(item.place, item.spot!);
+  }
+  return (
+    <div className="gallery-map" role="group" aria-label="Where these photos were taken">
+      <svg className="gallery-map-threads" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        {placed
+          .filter((item) => item.pin)
+          .map((item) => (
+            <line key={item.title} x1={item.spot![0]} y1={item.spot![1]} x2={item.pin![0]} y2={item.pin![1]} />
+          ))}
+      </svg>
+      {[...pins].map(([place, [x, y]]) => (
+        <span key={place} className="gallery-map-pin" style={{ left: `${x}%`, top: `${y}%` }}>
+          <span className="gallery-map-label">{place.split(',')[0]}</span>
+        </span>
+      ))}
+      {[...labels].map(([place, [x, y]]) => (
+        <span key={place} className="gallery-map-note" style={{ left: `${x}%`, top: `${y - 16}%` }}>
+          {place}
+        </span>
+      ))}
+      {placed.map((item, index) => (
+        <a
+          key={item.title}
+          href={`#${slugify(item.title)}`}
+          className="gallery-map-photo"
+          style={{ left: `${item.spot![0]}%`, top: `${item.spot![1]}%`, '--tilt': `${(index % 2 ? 1 : -1) * (3 + (index % 3) * 2)}deg` } as CSSProperties}
+          aria-label={`${item.title}${item.place ? `, ${item.place}` : ''}`}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={item.image ?? item.images![0]} alt="" loading="lazy" width={300} height={300} />
+        </a>
+      ))}
+    </div>
+  );
+}
+
 function GallerySheet({ config }: { config: CardPageConfig }) {
   return (
     <article className="sheet">
       <SheetHead title={config.title} description={config.description} />
+      <GalleryMap items={config.items} />
       <ul className="gallery-grid">
         {config.items.map((item) => (
           <li key={item.title} id={slugify(item.title)} className="gallery-item">
@@ -103,6 +151,7 @@ function GallerySheet({ config }: { config: CardPageConfig }) {
             )}
             {!item.embed && (
               <div className="gallery-caption">
+                {item.place && <p className="gallery-place">{item.place}</p>}
                 <h2 className="gallery-title">{item.title}</h2>
                 {item.subtitle && <p>{item.subtitle}</p>}
               </div>

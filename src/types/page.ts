@@ -33,6 +33,10 @@ export interface CardItem {
     image?: string;
     images?: string[];
     photoCredit?: string;
+    /** gallery map (art/make_world_map.py): place name, real location and photo position, in % of the map */
+    place?: string;
+    pin?: [number, number];
+    spot?: [number, number];
     /** published pieces in a series (PCT Stories): title, when, where, link */
     stories?: { title: string; date?: string; source?: string; summary?: string; image?: string; imageFit?: 'cover'; credit?: string; link: string }[];
     embed?: {

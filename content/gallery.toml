@@ -9,30 +9,42 @@ subtitle = "Occassionaly post patent stories on Na's LinkedIn, topics on big tec
 image = "/gallery/photos/apple-pct-2025.jpg"
 images = ["/gallery/photos/apple-pct-2025.jpg", "/gallery/photos/best-inventions-2025.jpg"]
 photoCredit = "Photo: Na LI"
+place = "Online, on LinkedIn"
+spot = [27, 72]
 
 [[items]]
 title = "Community visit in Kenya"
 subtitle = "Field engagement and local connection in the hospital"
 image = "/gallery/photos/community-visit.jpg"
 photoCredit = "Photo: Gelise"
+place = "Kenya"
+pin = [60.2, 59.8]
+spot = [69, 78]
 
 [[items]]
 title = "Youth creativity workshop"
 subtitle = "Creative learning and exchange with art, enjoy drawings together and sprint out new connections"
 image = "/gallery/photos/youth-creativity-workshop.jpg"
 photoCredit = "Photo: Gelise"
+place = "Place to add"
+spot = [81, 85]
 
 [[items]]
 title = "Innovation Exhibition of Inventions Geneva at Palexpo"
 subtitle = "Showcasing the WIPO Virtual World of Innovation and Creativity using VR headsets"
 image = "/gallery/photos/innovation-exhibition.jpg"
 photoCredit = "Photo: Danilo"
+place = "Geneva, Switzerland"
+pin = [51.7, 24.9]
+spot = [40, 13]
 
 [[items]]
 title = "World IP Day and the SDGs"
 subtitle = "Building a common future with innovation and creativity"
 image = "/gallery/photos/world-ip-day-sdgs.jpg"
 photoCredit = "Photo: Lise"
+place = "Place to add"
+spot = [92, 64]
 
 [items.embed]
 src = "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7189643134207725568?compact=1"
@@ -44,6 +56,9 @@ title = "Leading tours for visitors to Yakuanoi World"
 subtitle = "On traditional knowledge and genetic resources"
 image = "/gallery/photos/wipo-event-portrait.jpg"
 photoCredit = "Photo: Na LI"
+place = "Geneva, Switzerland"
+pin = [51.7, 24.9]
+spot = [37, 38]
 
 [[items]]
 title = "PCT team gathering for Na LI's farewell"
@@ -51,12 +66,18 @@ subtitle = "Group sharing and warm moments in my life, collect life wisdoms to c
 image = "/gallery/photos/professional-photo-na-li.jpg"
 images = ["/gallery/photos/professional-photo-na-li.jpg", "/gallery/photos/pct-team-farewell-selfie.jpg"]
 photoCredit = "Photo: ZLY"
+place = "Geneva, Switzerland"
+pin = [51.7, 24.9]
+spot = [47, 50]
 
 [[items]]
 title = "Genetic resources conference"
 subtitle = "Na LI's volunteering work at the Diplomatic Conference on Genetic Resources and Traditional Knowledge, at reception table in disseminating souvenirs."
 image = "/gallery/photos/genetic-resources-conference.jpg"
 photoCredit = "Photo: WIPO/Berrod"
+place = "Geneva, Switzerland"
+pin = [51.7, 24.9]
+spot = [59, 8]
 
 [[items]]
 title = "YEPs in 2024"
@@ -64,3 +85,6 @@ subtitle = "WIPO's Young Expert onboard meeting with Director General"
 image = "/gallery/photos/yeps-2024-group.jpg"
 images = ["/gallery/photos/yeps-2024-group.jpg", "/gallery/photos/yeps-meeting-2024.jpg", "/gallery/photos/yep26.jpeg"]
 photoCredit = "Photo: WIPO/Berrod"
+place = "Geneva, Switzerland"
+pin = [51.7, 24.9]
+spot = [63, 31]
