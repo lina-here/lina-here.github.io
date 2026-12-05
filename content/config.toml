@@ -56,11 +56,8 @@ type = "page"
 target = "projects"
 href = "/projects"
 
-[[navigation]]
-title = "Gallery"
-type = "page"
-target = "gallery"
-href = "/gallery"
+# Gallery hidden (Lina 2026-12-05); content/gallery.toml kept. To restore, add back:
+# [[navigation]] title = "Gallery", type = "page", target = "gallery", href = "/gallery"
 
 [[navigation]]
 title = "CV"
