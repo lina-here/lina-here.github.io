@@ -61,32 +61,3 @@ photoCredit = "Photo: Na LI"
 place = "Geneva, Switzerland"
 pin = [51.7, 24.9]
 spot = [37, 38]
-
-[[items]]
-title = "PCT team gathering for Na LI's farewell"
-subtitle = "Group sharing and warm moments in my life, collect life wisdoms to carry on for the rest of my life."
-image = "/gallery/photos/professional-photo-na-li.jpg"
-images = ["/gallery/photos/professional-photo-na-li.jpg", "/gallery/photos/pct-team-farewell-selfie.jpg"]
-photoCredit = "Photo: ZLY"
-place = "Geneva, Switzerland"
-pin = [51.7, 24.9]
-spot = [47, 50]
-
-[[items]]
-title = "Genetic resources conference"
-subtitle = "Na LI's volunteering work at the Diplomatic Conference on Genetic Resources and Traditional Knowledge, at reception table in disseminating souvenirs."
-image = "/gallery/photos/genetic-resources-conference.jpg"
-photoCredit = "Photo: WIPO/Berrod"
-place = "Geneva, Switzerland"
-pin = [51.7, 24.9]
-spot = [59, 8]
-
-[[items]]
-title = "YEPs in 2024"
-subtitle = "WIPO's Young Expert onboard meeting with Director General"
-image = "/gallery/photos/yeps-2024-group.jpg"
-images = ["/gallery/photos/yeps-2024-group.jpg", "/gallery/photos/yeps-meeting-2024.jpg", "/gallery/photos/yep26.jpeg"]
-photoCredit = "Photo: WIPO/Berrod"
-place = "Geneva, Switzerland"
-pin = [51.7, 24.9]
-spot = [63, 31]
